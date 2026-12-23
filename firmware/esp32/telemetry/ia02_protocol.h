@@ -78,6 +78,48 @@ inline bool parseFinite(const char *token, double *out) {
   return true;
 }
 
+inline bool parsePacket(char *line, Packet *packet);
+
+
+inline int crcHexNibble(char c) {
+  if (c >= '0' && c <= '9') return c - '0';
+  if (c >= 'A' && c <= 'F') return c - 'A' + 10;
+  return -1; // v2 checksum encoding is uppercase hexadecimal only
+}
+
+// Strict IA02 v2 envelope parser. CRC covers exact ASCII bytes from the
+// 'I' in IA02V2 through the final numeric field, excluding the comma and
+// four checksum characters. The v1 parser and wire format remain unchanged.
+inline bool parsePacketV2(char *line, Packet *packet) {
+  if (!line || !packet || std::strncmp(line, "IA02V2,", 7) != 0) return false;
+  const size_t length = std::strlen(line);
+  if (length == 0 || length > kMaxLine) return false;
+
+  char *checksumSeparator = std::strrchr(line, ',');
+  if (!checksumSeparator || std::strlen(checksumSeparator + 1) != 4) return false;
+  uint16_t supplied = 0;
+  for (uint8_t i = 0; i < 4; ++i) {
+    const int nibble = crcHexNibble(checksumSeparator[1 + i]);
+    if (nibble < 0) return false;
+    supplied = static_cast<uint16_t>((supplied << 4) | nibble);
+  }
+
+  const size_t coveredLength = static_cast<size_t>(checksumSeparator - line);
+  const uint16_t calculated = crc16CcittFalse(
+      reinterpret_cast<const uint8_t *>(line), coveredLength);
+  if (calculated != supplied) return false;
+
+  // Reuse the exact v1 numeric validator after translating only the prefix.
+  // This prevents the v1 and v2 field/range rules from drifting apart.
+  const size_t payloadLength = static_cast<size_t>(checksumSeparator - (line + 7));
+  char legacy[kMaxLine + 1];
+  if (5 + payloadLength >= sizeof(legacy)) return false;
+  std::memcpy(legacy, "IA02,", 5);
+  std::memcpy(legacy + 5, line + 7, payloadLength);
+  legacy[5 + payloadLength] = '\\0';
+  return parsePacket(legacy, packet);
+}
+
 inline bool parsePacket(char *line, Packet *packet) {
   if (!line || !packet || std::strncmp(line, "IA02,", 5) != 0) return false;
   char *cursor = line + 5;

@@ -11,6 +11,23 @@ static std::string frame(uint32_t seq, uint32_t uptime) {
 static bool parse(std::string s, IA02::Packet *p) {
   return IA02::parsePacket(&s[0], p);
 }
+
+static std::string v2Frame(uint32_t seq, uint32_t uptime) {
+  std::string protectedText = frame(seq, uptime);
+  protectedText.replace(0, 4, "IA02V2");
+  const uint16_t crc = IA02::crc16CcittFalse(
+      reinterpret_cast<const uint8_t *>(protectedText.data()), protectedText.size());
+  static const char hex[] = "0123456789ABCDEF";
+  std::string checksum;
+  checksum += hex[(crc >> 12) & 0x0F];
+  checksum += hex[(crc >> 8) & 0x0F];
+  checksum += hex[(crc >> 4) & 0x0F];
+  checksum += hex[crc & 0x0F];
+  return protectedText + "," + checksum;
+}
+static bool parseV2(std::string s, IA02::Packet *p) {
+  return IA02::parsePacketV2(&s[0], p);
+}
 int main() {
   // CRC-16/CCITT-FALSE published check value and corruption detection.
   const char *check = "123456789";
@@ -28,6 +45,34 @@ int main() {
   assert(IA02::crc16CcittFalse(
       reinterpret_cast<const uint8_t *>(fieldCorruption.data()), fieldCorruption.size()) != originalCrc);
   assert(IA02::crc16CcittFalse(nullptr, 0) == 0xFFFFU);
+
+  // Strict IA02 v2 parsing: exact serialized bytes are CRC protected.
+  IA02::Packet v2Packet{};
+  const std::string validV2 = v2Frame(40, 4000);
+  assert(parseV2(validV2, &v2Packet));
+  assert(v2Packet.sequence == 40 && v2Packet.senderUptime == 4000);
+  assert(!parseV2(frame(40, 4000), &v2Packet)); // no implicit v1 downgrade
+  assert(!parseV2("IA02V2,1,0,51.2", &v2Packet)); // truncated
+  assert(!parseV2(validV2 + ",EXTRA", &v2Packet)); // extra field
+  std::string badCrc = validV2;
+  badCrc[badCrc.size() - 1] = badCrc.back() == '0' ? '1' : '0';
+  assert(!parseV2(badCrc, &v2Packet));
+  std::string changedMeasurement = validV2;
+  changedMeasurement.replace(changedMeasurement.find("51.2"), 4, "51.3");
+  assert(!parseV2(changedMeasurement, &v2Packet));
+  std::string lowerChecksum = validV2;
+  for (size_t i = lowerChecksum.size() - 4; i < lowerChecksum.size(); ++i)
+    if (lowerChecksum[i] >= 'A' && lowerChecksum[i] <= 'F')
+      lowerChecksum[i] = static_cast<char>(lowerChecksum[i] - 'A' + 'a');
+  if (lowerChecksum != validV2) assert(!parseV2(lowerChecksum, &v2Packet));
+  std::string malformedChecksum = validV2;
+  malformedChecksum.back() = 'G';
+  assert(!parseV2(malformedChecksum, &v2Packet));
+  std::string wrongPrefix = validV2;
+  wrongPrefix.replace(0, 6, "IA02V1");
+  assert(!parseV2(wrongPrefix, &v2Packet));
+  std::string tooLongV2(IA02::kMaxLine + 1, 'A');
+  assert(!parseV2(tooLongV2, &v2Packet));
 
   IA02::Packet p{};
   assert(parse(frame(10, 1000), &p));
