@@ -2,22 +2,22 @@
 
 Updated: 2026-12-23
 Branch: main
-Latest verified head before IA-03.13: 8c22b29635aa7e1547ab7f16be4d455d298ea621d55e75c23122a7c465d23424
-Latest milestone: IA-03.13 repairs Python import/package layout for the dynamo-bench state-machine reference model.
+Previous head: 31e1855dea6b1df807e595f9964e36929cc56c29acb9b63e2df687b2fb21253d
+Latest milestone: IA-03.14 — fault-injection traceability for the host-only dynamo-bench controller model.
 Requirements: 45
 Evidence paths present: 22 (presence only; not compliance proof)
 Missing evidence: 23
 
-## IA-03.12 CI diagnosis
-- Exact-head Actions run 51394157083 on 8c22b29635aa7e1547ab7f16be4d455d298ea621d55e75c23122a7c465d23424 failed in the test job because tests imported firmware.dynamo_bench while the implementation directory was named dynamo-bench.
-- The ESP32 build job passed on the same head.
-- This was a Python package discovery defect; no embedded firmware was uploaded or executed.
+## IA-03.13 verification
+- Exact-head Actions run 51396457427: ESP32 build passed; Python test job failed.
+- Failure was in test_model_has_no_hardware_or_timing_calls: the test searched source text and incorrectly matched the word GPIO in a docstring. It was a test assertion defect, not a hardware API invocation.
+- IA-03.13 therefore remains not fully CI-verified until a corrected exact-head run passes.
 
-## IA-03.13 implementation
-- Move the host-only reference model into firmware/dynamo_bench/ and add explicit package markers.
-- Preserve the model's event-driven, pure-Python behavior; no GPIO, timers, drivers, or hardware access.
-- Add regression tests for importability, nominal transitions, contactor-close wait, mutual exclusion, permit loss, fault latching and manual reset.
-- CI outcome must be checked against the resulting exact commit before this milestone is marked verified.
+## IA-03.14 changes
+- Replace substring-based source scan with AST call-name inspection to avoid matching harmless prose.
+- Add a fault-injection traceability matrix covering interlock loss, E-stop channels, overspeed permit, run/charge permit loss, contactor feedback, contactor-close waiting, mutually exclusive modes, inspection-gated reset and absence of hardware/timing calls.
+- Each row names its corresponding automated test.
+- Verify exact-head Actions before marking this milestone complete.
 
 ## Safety / release gates
 - E-stop, guard and independent overspeed protections must be hardwired and independent of the MCU/model.
