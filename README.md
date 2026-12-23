@@ -43,4 +43,4 @@ See `docs/engineering-work-plan.md` and `docs/engineering-checkpoint-iae.md` for
 
 ## Continuous integration
 
-The workflow explicitly checks out `refs/heads/main` before running the deterministic software regression suite. The scheduled workflow verifies software and regenerates the evidence backlog; it does not perform physical tests or approve hardware release.
+The workflow initializes a SHA-256 Git repository and fetches `refs/heads/main` before running the deterministic software regression suite. The scheduled workflow verifies software and regenerates the evidence backlog; it does not perform physical tests or approve hardware release.

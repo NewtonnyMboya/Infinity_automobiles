@@ -182,4 +182,4 @@ Freeze the 20-field telemetry schema from the Arduino transmitter, add strict fi
 - Reuses the v1 numeric/range parser after CRC validation; v1 parser and production sender/receiver remain unchanged.
 - Rejects malformed prefix, checksum, extra/truncated fields, overlength frames and CRC-corrupted payloads. No automatic v1 downgrade.
 - Native C++ protocol harness passed with C++11, -Wall, -Wextra, -Werror; Python suite passed 33/33; git diff --check passed.
-- GitHub Actions checkout was updated to explicitly fetch refs/heads/main. Remote run for the new commit is still in progress; do not call CI green until it completes.
+- GitHub Actions initially failed because the runner initialized a SHA-1 Git repository while GitHub serves this repository using SHA-256 object IDs. The workflow now initializes Git with --object-format=sha256 before fetching refs/heads/main. The next remote run must verify this fix.
