@@ -40,3 +40,7 @@ IAE is not a safety-rated controller, certified engineering authority, substitut
 - `.github/workflows/iae-ci.yml` — software regression workflow.
 
 See `docs/engineering-work-plan.md` and `docs/engineering-checkpoint-iae.md` for the generated backlog and latest run evidence.
+
+## Continuous integration
+
+The workflow explicitly checks out `refs/heads/main` before running the deterministic software regression suite. The scheduled workflow verifies software and regenerates the evidence backlog; it does not perform physical tests or approve hardware release.
