@@ -1,0 +1,24 @@
+name: Infinity Automobile Engineer CI
+on:
+  push:
+    branches: [main, "iae/**"]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run engineering software tests
+        run: python -m unittest discover -s tests -v
+      - name: Check whitespace
+        run: git diff --check
+      - name: Generate engineering plan
+        run: python tools/iae/engineer.py run

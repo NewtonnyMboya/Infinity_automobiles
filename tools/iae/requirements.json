@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "project": "Infinity Automobiles",
+  "baseline": {
+    "system_voltage_class": "48 V",
+    "architecture": "four independent 500 W hub motors; 2 kW nominal aggregate",
+    "prototype_stage": "stationary laboratory prototype",
+    "dynamo_bench": "separate motor-driven dynamo test bench",
+    "recovery": [
+      "thermoelectric",
+      "piezoelectric",
+      "electrical-loss-reduction",
+      "mechanical-loss-reduction"
+    ],
+    "batteries": {
+      "A": "propulsion/bench source",
+      "B": "dynamo output storage/load bank",
+      "topology": "independent BMS and charger; never directly parallel"
+    },
+    "excluded_recovery": [
+      "solar",
+      "braking",
+      "fuel"
+    ],
+    "rule": "No closed-loop motor-dynamo-battery net-energy claim; complete boundary includes all sources and auxiliaries."
+  },
+  "requirements": [
+    {
+      "id": "SYS-001",
+      "domain": "System architecture",
+      "title": "Freeze system boundary, operating modes, interfaces and intended use.",
+      "evidence": "docs/IA-02-lab-test-bench.md",
+      "gate": "document",
+      "status": "open"
+    },
+    {
+      "id": "SYS-002",
+      "domain": "Requirements traceability",
+      "title": "Maintain bidirectional requirement-to-design-to-test traceability.",
+      "evidence": "tools/iae/requirements.json",
+      "gate": "document",
+      "status": "open"
+    },
+    {
+      "id": "SYS-003",
+      "domain": "Configuration management",
+      "title": "Record revision, exact part numbers, datasheets and approved deviations.",
+      "evidence": "docs/IA-03-component-intake-and-protection.md",
+      "gate": "document",
+      "status": "open"
+    },
+    {
+      "id": "SYS-004",
+      "domain": "Hazard analysis",
+      "title": "Complete system hazard analysis, FMEA/FTA and risk controls.",
+      "evidence": "docs/safety/hazard-analysis.md",
+      "gate": "independent_review",
+      "status": "open"
+    },
+    {
+      "id": "HV-001",
+      "domain": "48 V DC electrical architecture",
+      "title": "Verify nominal/max/min bus voltage and transient envelope against every component.",
+      "evidence": "docs/IA-03-component-intake-and-protection.md",
+      "gate": "datasheet",
+      "status": "open"
+    },
+    {
+      "id": "HV-002",
+      "domain": "Battery A specification",
+      "title": "Select exact cell, pack topology, BMS, continuous/peak current and thermal limits.",
+      "evidence": "docs/IA-03-component-intake-and-protection.md",
+      "gate": "datasheet",
+      "status": "open"
+    },
+    {
+      "id": "HV-003",
+      "domain": "Battery B specification",
+      "title": "Select independent cells, BMS, charge limits, charger and protection.",
+      "evidence": "docs/IA-03-component-intake-and-protection.md",
+      "gate": "datasheet",
+      "status": "open"
+    },
+    {
+      "id": "HV-004",
+      "domain": "Protection coordination",
+      "title": "Calculate and verify fuse, contactor, disconnect, cable and connector ratings from fault data.",
+      "evidence": "docs/IA-03-component-intake-and-protection.md",
+      "gate": "calculation_and_review",
+      "status": "open"
+    },
+    {
+      "id": "HV-005",
+      "domain": "Precharge and discharge",
+      "title": "Validate inrush, resistor pulse energy, discharge time and residual voltage.",
+      "evidence": "docs/IA-02-lab-test-bench.md",
+      "gate": "calculation_and_test",
+      "status": "open"
+    },
+    {
+      "id": "HV-006",
+      "domain": "Isolation and grounding",
+      "title": "Define isolation boundaries, bonding, touch protection, creepage/clearance and leakage tests.",
+      "evidence": "docs/safety/electrical-safety.md",
+      "gate": "independent_review",
+      "status": "open"
+    },
+    {
+      "id": "HV-007",
+      "domain": "Emergency stop",
+      "title": "Implement hardwired, de-energize-to-trip emergency stop and verify stop categories/timing.",
+      "evidence": "docs/safety/electrical-safety.md",
+      "gate": "physical_test",
+      "status": "open"
+    },
+    {
+      "id": "HV-008",
+      "domain": "Battery thermal safety",
+      "title": "Define cell temperature sensing, propagation controls, enclosure and emergency response.",
+      "evidence": "docs/safety/battery-safety.md",
+      "gate": "independent_review",
+      "status": "open"
+    },
+    {
+      "id": "DRV-001",
+      "domain": "Hub motor selection",
+      "title": "Obtain exact motor datasheets for voltage, continuous/peak power, torque, speed and thermal duty.",
+      "evidence": "docs/IA-03-component-intake-and-protection.md",
+      "gate": "datasheet",
+      "status": "open"
+    },
+    {
+      "id": "DRV-002",
+      "domain": "BLDC controller selection",
+      "title": "Verify controller voltage/current limits, regeneration behavior, fault response and capacitance.",
+      "evidence": "docs/IA-03-component-intake-and-protection.md",
+      "gate": "datasheet",
+      "status": "open"
+    },
+    {
+      "id": "DRV-003",
+      "domain": "Motor mechanical retention",
+      "title": "Engineer wheel retention, axle, bearings, fasteners, torque reaction and containment.",
+      "evidence": "docs/mechanical/motor-mounting.md",
+      "gate": "calculation_and_review",
+      "status": "open"
+    },
+    {
+      "id": "DRV-004",
+      "domain": "Motor thermal management",
+      "title": "Validate winding/controller thermal model and sensor fault behavior.",
+      "evidence": "docs/mechanical/thermal-design.md",
+      "gate": "calculation_and_test",
+      "status": "open"
+    },
+    {
+      "id": "CHS-001",
+      "domain": "Chassis and fixture",
+      "title": "Design stationary test frame, restraint, load paths, guarding and stability.",
+      "evidence": "docs/mechanical/test-fixture.md",
+      "gate": "calculation_and_review",
+      "status": "open"
+    },
+    {
+      "id": "CHS-002",
+      "domain": "Rotating machinery guarding",
+      "title": "Design and verify guards, exclusion zones, overspeed protection and debris containment.",
+      "evidence": "docs/safety/rotating-machinery.md",
+      "gate": "physical_test",
+      "status": "open"
+    },
+    {
+      "id": "MECH-001",
+      "domain": "Bearings and drivetrain losses",
+      "title": "Quantify friction, alignment, bearing loads, lubrication and mechanical loss.",
+      "evidence": "docs/mechanical/loss-budget.md",
+      "gate": "calculation_and_test",
+      "status": "open"
+    },
+    {
+      "id": "REC-001",
+      "domain": "Thermoelectric recovery",
+      "title": "Select TEGs, thermal interfaces and converters; measure net output after auxiliaries.",
+      "evidence": "docs/recovery/teg-design.md",
+      "gate": "datasheet_and_test",
+      "status": "open"
+    },
+    {
+      "id": "REC-002",
+      "domain": "Piezoelectric recovery",
+      "title": "Select transducers, mounting, rectification and energy storage; measure net output.",
+      "evidence": "docs/recovery/piezo-design.md",
+      "gate": "datasheet_and_test",
+      "status": "open"
+    },
+    {
+      "id": "REC-003",
+      "domain": "Electrical loss reduction",
+      "title": "Measure conductor, switching, conversion and standby losses across operating points.",
+      "evidence": "docs/recovery/electrical-losses.md",
+      "gate": "calibration_and_test",
+      "status": "open"
+    },
+    {
+      "id": "REC-004",
+      "domain": "Mechanical loss reduction",
+      "title": "Measure baseline and improved friction/alignment losses using controlled tests.",
+      "evidence": "docs/mechanical/loss-budget.md",
+      "gate": "calculation_and_test",
+      "status": "open"
+    },
+    {
+      "id": "REC-005",
+      "domain": "Dynamo bench separation",
+      "title": "Keep Battery B, dynamo, charger and bench controller independent from vehicle supervisor interlocks.",
+      "evidence": "docs/IA-03.1-independent-dynamo-bench-safety-controller.md",
+      "gate": "independent_review",
+      "status": "open"
+    },
+    {
+      "id": "REC-006",
+      "domain": "Energy accounting",
+      "title": "Integrate calibrated voltage/current/time with signed convention and all auxiliary loads.",
+      "evidence": "docs/calibration-and-energy-accounting.md",
+      "gate": "calibration_and_test",
+      "status": "open"
+    },
+    {
+      "id": "REC-007",
+      "domain": "No-net-energy claim control",
+      "title": "Prevent claims of self-sustaining closed-loop energy; disclose full energy boundary and uncertainty.",
+      "evidence": "docs/calibration-and-energy-accounting.md",
+      "gate": "document",
+      "status": "open"
+    },
+    {
+      "id": "CTL-001",
+      "domain": "Vehicle supervisor",
+      "title": "Verify fail-safe states, watchdog, contactor feedback, precharge timeout and latched faults.",
+      "evidence": "firmware/arduino-mega/ia_supervisor/ia_supervisor.ino",
+      "gate": "software_and_hil",
+      "status": "open"
+    },
+    {
+      "id": "CTL-002",
+      "domain": "Independent dynamo controller",
+      "title": "Implement independent safety controller with hardwired interlocks and fail-safe outputs.",
+      "evidence": "docs/IA-03.1-independent-dynamo-bench-safety-controller.md",
+      "gate": "independent_review_and_hil",
+      "status": "open"
+    },
+    {
+      "id": "CTL-003",
+      "domain": "ESP32 telemetry board",
+      "title": "Inspect exact ESP32-DevKitC-32E/WROOM-32E physical markings and carrier revision.",
+      "evidence": "docs/IA-03.6-protocol-integrity-and-esp32-profile.md",
+      "gate": "physical_inspection",
+      "status": "open"
+    },
+    {
+      "id": "CTL-004",
+      "domain": "ESP32 UART interface",
+      "title": "Verify isolation/level translation, GPIO16 RX and GPIO17 TX against board schematic.",
+      "evidence": "docs/IA-03.6-protocol-integrity-and-esp32-profile.md",
+      "gate": "datasheet_and_hil",
+      "status": "open"
+    },
+    {
+      "id": "CTL-005",
+      "domain": "Telemetry integrity",
+      "title": "Implement versioned CRC protocol, strict parser, replay/order and timeout checks.",
+      "evidence": "docs/IA-03.6-protocol-integrity-and-esp32-profile.md",
+      "gate": "software_and_hil",
+      "status": "open"
+    },
+    {
+      "id": "CTL-006",
+      "domain": "Firmware reproducibility",
+      "title": "Build pinned toolchains, record compiler versions, binaries and hashes.",
+      "evidence": "docs/IA-03-firmware-build-evidence.md",
+      "gate": "reproducible_build",
+      "status": "open"
+    },
+    {
+      "id": "MEAS-001",
+      "domain": "Measurement system",
+      "title": "Specify calibrated voltage/current/speed/torque/temperature sensors and uncertainty budget.",
+      "evidence": "docs/calibration-and-energy-accounting.md",
+      "gate": "datasheet_and_calibration",
+      "status": "open"
+    },
+    {
+      "id": "MEAS-002",
+      "domain": "Calibration traceability",
+      "title": "Calibrate instruments against traceable references and record certificates/intervals.",
+      "evidence": "docs/calibration-and-energy-accounting.md",
+      "gate": "calibration_certificate",
+      "status": "open"
+    },
+    {
+      "id": "MEAS-003",
+      "domain": "Data integrity",
+      "title": "Timestamp, sequence, validate, store raw data and preserve immutable test evidence.",
+      "evidence": "docs/calibration-and-energy-accounting.md",
+      "gate": "software_and_test",
+      "status": "open"
+    },
+    {
+      "id": "SAFE-001",
+      "domain": "Functional safety",
+      "title": "Define safety lifecycle, safety requirements, diagnostics, proof tests and independent assessment.",
+      "evidence": "docs/safety/functional-safety-plan.md",
+      "gate": "independent_review",
+      "status": "open"
+    },
+    {
+      "id": "SAFE-002",
+      "domain": "EMC and ESD",
+      "title": "Assess emissions, immunity, ESD, surge, wiring segregation and test plan.",
+      "evidence": "docs/safety/emc-plan.md",
+      "gate": "laboratory_test",
+      "status": "open"
+    },
+    {
+      "id": "SAFE-003",
+      "domain": "Fire and emergency response",
+      "title": "Define fire detection, isolation, response procedures and emergency access.",
+      "evidence": "docs/safety/emergency-response.md",
+      "gate": "independent_review",
+      "status": "open"
+    },
+    {
+      "id": "CYB-001",
+      "domain": "Cybersecurity",
+      "title": "Threat-model connected interfaces, secure updates, access control and diagnostic ports.",
+      "evidence": "docs/cybersecurity/threat-model.md",
+      "gate": "independent_review",
+      "status": "open"
+    },
+    {
+      "id": "ENV-001",
+      "domain": "Environmental qualification",
+      "title": "Define temperature, humidity, vibration, ingress and corrosion requirements.",
+      "evidence": "docs/qualification/environmental-plan.md",
+      "gate": "laboratory_test",
+      "status": "open"
+    },
+    {
+      "id": "REG-001",
+      "domain": "Regulatory applicability",
+      "title": "Determine applicable Kenyan and target-market standards, permits and inspection obligations.",
+      "evidence": "docs/compliance/regulatory-matrix.md",
+      "gate": "regulatory_review",
+      "status": "open"
+    },
+    {
+      "id": "MFG-001",
+      "domain": "Manufacturing readiness",
+      "title": "Create controlled BOM, drawings, tolerances, assembly instructions and inspection plan.",
+      "evidence": "docs/manufacturing/production-pack.md",
+      "gate": "independent_review",
+      "status": "open"
+    },
+    {
+      "id": "SRV-001",
+      "domain": "Serviceability",
+      "title": "Define maintenance, isolation, lockout/tagout, diagnostics and replacement procedures.",
+      "evidence": "docs/service/service-manual.md",
+      "gate": "independent_review",
+      "status": "open"
+    },
+    {
+      "id": "REL-001",
+      "domain": "Prototype release",
+      "title": "Close all safety-critical requirements with evidence, independent review and signed release.",
+      "evidence": "docs/release/release-dossier.md",
+      "gate": "release_approval",
+      "status": "open"
+    },
+    {
+      "id": "VEH-001",
+      "domain": "Road-vehicle readiness",
+      "title": "Separate future road-vehicle engineering and homologation from this stationary prototype.",
+      "evidence": "docs/compliance/road-vehicle-readiness.md",
+      "gate": "regulatory_and_physical_validation",
+      "status": "open"
+    }
+  ]
+}
