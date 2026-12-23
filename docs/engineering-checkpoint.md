@@ -189,3 +189,11 @@ Freeze the 20-field telemetry schema from the Arduino transmitter, add strict fi
 - The first remote compile then exposed an over-escaped C++ null-terminator literal in the v2 parser; corrected in the published source.
 - Exact published header compiled locally; native C++ harness passed; 33/33 Python tests passed; whitespace check passed.
 - Await a fresh GitHub Actions run on the corrected source before marking CI successful.
+
+## IA-03.7 and IAE CI verification — 2026-12-23
+- Latest main head `43a49bdf25e6e8871f28abd2bc5787e450ec0967650ce955d9bcef9cf617c64b` passed GitHub Actions run [51390072355](https://github.com/NewtonnyMboya/Infinity_automobiles/actions/runs/51390072355).
+- Remote suite: 34/34 Python tests passed; the Python executable-protocol test compiled and ran the native C++ harness, including the deterministic lowercase-checksum rejection case.
+- Exact SHA-256 event-ref checkout, committed-tree whitespace scan and engineering-plan generation all passed.
+- IAE audit remains 45 requirements, with 22 evidence paths present and 23 missing. Presence is not compliance evidence.
+- IA02 v1 remains the active production protocol. IA02 v2 remains an isolated host-tested parser; no endpoint migration or hardware test is approved.
+- Physical release remains blocked by exact component datasheets, protection calculations, calibrated measurement evidence, guarded HIL, independent safety review and signed release approval.
