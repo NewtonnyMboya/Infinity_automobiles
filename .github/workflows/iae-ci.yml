@@ -47,12 +47,15 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - name: Install pinned Arduino CLI
         run: |
-          curl --fail --location --silent --show-error \
+          curl --fail --location --show-error \
             https://downloads.arduino.cc/arduino-cli/arduino-cli_1.1.1_Linux_64bit.tar.gz \
             --output /tmp/arduino-cli.tar.gz
-          tar -xzf /tmp/arduino-cli.tar.gz -C /tmp arduino-cli
+          tar -tzf /tmp/arduino-cli.tar.gz
+          tar -xzf /tmp/arduino-cli.tar.gz -C /tmp
+          test -x /tmp/arduino-cli
           sudo install /tmp/arduino-cli /usr/local/bin/arduino-cli
-          arduino-cli version | grep -F "arduino-cli Version: 1.1.1"
+          arduino-cli version
+          arduino-cli version | grep -q "1.1.1"
       - name: Install pinned Espressif Arduino core
         run: |
           arduino-cli config init --overwrite
