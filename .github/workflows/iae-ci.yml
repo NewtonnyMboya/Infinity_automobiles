@@ -52,7 +52,7 @@ jobs:
             --output /tmp/arduino-cli.tar.gz
           tar -xzf /tmp/arduino-cli.tar.gz -C /tmp arduino-cli
           sudo install /tmp/arduino-cli /usr/local/bin/arduino-cli
-          test "$(arduino-cli version)" = "arduino-cli Version: 1.1.1"
+          arduino-cli version | grep -F "arduino-cli Version: 1.1.1"
       - name: Install pinned Espressif Arduino core
         run: |
           arduino-cli config init --overwrite
