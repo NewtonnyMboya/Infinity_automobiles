@@ -64,4 +64,17 @@ jobs:
           arduino-cli core list
       - name: Compile ESP32 telemetry firmware
         run: |
-          arduino-cli compile --fqbn esp32:esp32:esp32 --warnings all firmware/esp32/telemetry
+          arduino-cli compile --fqbn esp32:esp32:esp32 --warnings all \
+            --output-dir /tmp/ia-esp32-build firmware/esp32/telemetry
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate deterministic build manifest
+        run: |
+          python tools/build/esp32_build_manifest.py \
+            --build-dir /tmp/ia-esp32-build \
+            --sketch firmware/esp32/telemetry/telemetry.ino \
+            --output /tmp/ia-esp32-build-manifest.json \
+            --cli-version 1.1.1 --core-version 3.0.7 \
+            --fqbn esp32:esp32:esp32
+          cat /tmp/ia-esp32-build-manifest.json
