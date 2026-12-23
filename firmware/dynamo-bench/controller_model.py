@@ -19,6 +19,7 @@ class Inputs:
     sensors_fresh_and_plausible: bool=False
     watchdog_ok: bool=False
     contactor_matches: bool=False
+    contactor_feedback_fault: bool=False
     contactor_open: bool=False
     shaft_stopped: bool=False
     independent_overspeed_trip_ok: bool=False
@@ -70,6 +71,8 @@ def step(state, inputs, commands):
 
     if not _common_ok(inputs):
         return State.FAULT_LATCHED, Outputs(), "COMMON_SAFETY_INTERLOCK"
+    if inputs.contactor_feedback_fault:
+        return State.FAULT_LATCHED, Outputs(), "CONTACTOR_FEEDBACK_FAULT"
     if state in (State.PRECHARGE, State.CONTACTOR_VERIFY, State.READY,
                  State.RUN_TEST, State.CHARGE, State.STOP_VERIFY):
         if not inputs.sensors_fresh_and_plausible or not inputs.dc_link_ok:
@@ -78,8 +81,7 @@ def step(state, inputs, commands):
         return State.FAULT_LATCHED, Outputs(), "RUN_PERMIT_LOST"
     if state is State.CHARGE and not _charge_ok(inputs):
         return State.FAULT_LATCHED, Outputs(), "CHARGE_PERMIT_LOST"
-    if state in (State.CONTACTOR_VERIFY, State.READY, State.RUN_TEST,
-                 State.CHARGE, State.STOP_VERIFY) and not inputs.contactor_matches:
+    if state in (State.READY, State.RUN_TEST, State.CHARGE) and not inputs.contactor_matches:
         return State.FAULT_LATCHED, Outputs(), "CONTACTOR_FEEDBACK_MISMATCH"
 
     if state is State.SAFE_OFF and commands.start:
@@ -87,7 +89,7 @@ def step(state, inputs, commands):
     if state is State.SELF_TEST and inputs.self_test_passed:
         return State.PRECHARGE, Outputs(precharge_request=True), None
     if state is State.PRECHARGE and inputs.precharge_complete:
-        return State.CONTACTOR_VERIFY, Outputs(), None
+        return State.CONTACTOR_VERIFY, Outputs(main_contactor_request=True), None
     if state is State.CONTACTOR_VERIFY and inputs.contactor_matches:
         return State.READY, Outputs(main_contactor_request=True), None
     if state is State.READY:

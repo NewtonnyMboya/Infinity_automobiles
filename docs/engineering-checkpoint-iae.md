@@ -17,6 +17,7 @@ Missing evidence: 23
 - Added tests/test_dynamo_bench_controller_model.py for nominal sequence, global interlock faults, mode permits, mutual exclusion, contactor feedback and manual reset.
 - Added docs/IA-03.12-dynamo-bench-state-machine-model.md.
 - Model uses abstract booleans only; no pin mapping, electrical levels, analog thresholds, timeout values or component ratings are assigned.
+- Contact-close wait and explicit feedback-fault indication are distinct; no unvalidated timeout is invented.
 - Test suite is committed for CI execution; no test result is claimed before Actions completes.
 
 ## Safety / release gates
