@@ -183,3 +183,9 @@ Freeze the 20-field telemetry schema from the Arduino transmitter, add strict fi
 - Rejects malformed prefix, checksum, extra/truncated fields, overlength frames and CRC-corrupted payloads. No automatic v1 downgrade.
 - Native C++ protocol harness passed with C++11, -Wall, -Wextra, -Werror; Python suite passed 33/33; git diff --check passed.
 - GitHub Actions initially failed because the runner initialized a SHA-1 Git repository while GitHub serves this repository using SHA-256 object IDs. The workflow now initializes Git with --object-format=sha256 before fetching refs/heads/main. The next remote run must verify this fix.
+
+## IA-03.7 remote-build correction
+- SHA-256-compatible Git initialization fixed the GitHub Actions checkout failure.
+- The first remote compile then exposed an over-escaped C++ null-terminator literal in the v2 parser; corrected in the published source.
+- Exact published header compiled locally; native C++ harness passed; 33/33 Python tests passed; whitespace check passed.
+- Await a fresh GitHub Actions run on the corrected source before marking CI successful.

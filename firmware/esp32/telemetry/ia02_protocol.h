@@ -116,7 +116,7 @@ inline bool parsePacketV2(char *line, Packet *packet) {
   if (5 + payloadLength >= sizeof(legacy)) return false;
   std::memcpy(legacy, "IA02,", 5);
   std::memcpy(legacy + 5, line + 7, payloadLength);
-  legacy[5 + payloadLength] = '\\0';
+  legacy[5 + payloadLength] = '\0';
   return parsePacket(legacy, packet);
 }
 
