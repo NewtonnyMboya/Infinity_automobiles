@@ -28,5 +28,11 @@ jobs:
         run: |
           git diff --check
           git diff-tree --check HEAD^ HEAD
+          if git grep -nI '[[:blank:]]      - name: Generate engineering plan
+        run: python tools/iae/engineer.py run
+ HEAD -- .; then
+            echo "Committed files contain trailing whitespace"
+            exit 1
+          fi
       - name: Generate engineering plan
         run: python tools/iae/engineer.py run
