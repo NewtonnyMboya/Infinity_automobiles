@@ -60,11 +60,20 @@ int main() {
   std::string changedMeasurement = validV2;
   changedMeasurement.replace(changedMeasurement.find("51.2"), 4, "51.3");
   assert(!parseV2(changedMeasurement, &v2Packet));
-  std::string lowerChecksum = validV2;
+  std::string alphaChecksumFrame;
+  for (uint32_t candidate = 1; candidate < 10000; ++candidate) {
+    const std::string candidateFrame = v2Frame(candidate, 4000);
+    if (candidateFrame.find_first_of("ABCDEF", candidateFrame.size() - 4) != std::string::npos) {
+      alphaChecksumFrame = candidateFrame;
+      break;
+    }
+  }
+  assert(!alphaChecksumFrame.empty());
+  std::string lowerChecksum = alphaChecksumFrame;
   for (size_t i = lowerChecksum.size() - 4; i < lowerChecksum.size(); ++i)
     if (lowerChecksum[i] >= 'A' && lowerChecksum[i] <= 'F')
       lowerChecksum[i] = static_cast<char>(lowerChecksum[i] - 'A' + 'a');
-  if (lowerChecksum != validV2) assert(!parseV2(lowerChecksum, &v2Packet));
+  assert(!parseV2(lowerChecksum, &v2Packet));
   std::string malformedChecksum = validV2;
   malformedChecksum.back() = 'G';
   assert(!parseV2(malformedChecksum, &v2Packet));
