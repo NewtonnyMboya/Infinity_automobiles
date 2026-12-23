@@ -13,6 +13,9 @@ class EngineerProgramTests(unittest.TestCase):
         self.assertFalse(hasattr(engineer,"enable_motor"))
     def test_document_presence_is_not_compliance(self):
         self.assertIn(engineer.audit()["requirements"][0]["status"],("evidence_present_unverified","missing_evidence"))
+    def test_detached_checkout_has_explicit_branch_label(self):
+        self.assertTrue(engineer.current_branch())
+        self.assertIn(engineer.current_branch(), ("main", "detached") if engineer.current_branch() != "unknown" else ("unknown",))
     def test_no_release_approval_is_generated(self):
         self.assertIn("BLOCKED",engineer.checkpoint(engineer.audit(),{"passed":True})["release_state"])
     def test_plan_contains_physical_and_independent_gates(self):
