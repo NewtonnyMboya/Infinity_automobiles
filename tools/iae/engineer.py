@@ -26,6 +26,10 @@ def atomic_json(path,data):
 def git(*args):
     p=subprocess.run(["git",*args],cwd=ROOT,text=True,capture_output=True)
     return p.returncode,p.stdout.strip(),p.stderr.strip()
+def current_branch():
+    rc,branch,_=git("branch","--show-current")
+    if rc != 0: return "unknown"
+    return branch or "detached"
 def state():
     return load_json(STATE_FILE,{"schema_version":1,"created_at":utc(),"updated_at":utc(),"runs":[],"evidence":{},"approvals":{},"blocked_actions":[]})
 def requirements(): return load_json(REQ_FILE,{"requirements":[]})["requirements"]
@@ -67,7 +71,7 @@ def plan():
 def checkpoint(a,checks=None):
     st=state()
     rc,commit,_=git("rev-parse","HEAD")
-    _,branch,_=git("branch","--show-current")
+    branch=current_branch()
     entry={"timestamp":utc(),"branch":branch,"commit":commit if rc==0 else None,"audit":{"requirements_total":a["requirements_total"],"evidence_paths_present":a["evidence_paths_present"],"missing_evidence":a["missing_evidence"]},"checks":checks or {"not_run":True},"release_state":"BLOCKED_PENDING_PHYSICAL_EVIDENCE_AND_INDEPENDENT_APPROVAL"}
     st["runs"].append(entry); st["updated_at"]=utc(); atomic_json(STATE_FILE,st)
     md=["# IAE Engineering Checkpoint","",f"Updated: {entry['timestamp']}",f"Branch: {branch}",f"Commit: {entry['commit'] or 'not yet committed'}",f"Requirements: {a['requirements_total']}",f"Evidence paths present: {a['evidence_paths_present']}",f"Missing evidence: {a['missing_evidence']}",f"Release state: {entry['release_state']}","","This orchestrator does not authorize physical energization or self-approve release.",""]
