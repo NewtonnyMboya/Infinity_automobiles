@@ -1,37 +1,29 @@
 # IAE Engineering Checkpoint
 
-Updated: 2026-12-23
+Updated: 2026-12-24
 Repository: NewtonnyMboya/Infinity_automobiles
 Branch: main
-Previous head: 5d7c873fe4ade62543cb7eb80a28d334ee7605541b440670849497d221eb0922
-Latest milestone: IA-03.15 — dynamo-bench safety requirements verification matrix.
+Previous verified head: 19411315f286f59fc12b2ef777daba6b2c307629938e9fed56c5596154c0dd2e
+Latest milestone: IA-03.16 — controlled component intake and evidence validation.
 Requirements: 45
-Evidence paths present: 22 (presence only; not compliance proof)
-Missing evidence: 23
-
-## IA-03.14 verification
-- Exact-head Actions run 51405432496: completed with conclusion success.
-- ESP32 build job 158835480687: success.
-- Python test job 158835481089: success.
-- Exact main head was confirmed as 5d7c873fe4ade62543cb7eb80a28d334ee7605541b440670849497d221eb0922 at verification time.
-- This verifies the software build and host test suite only; no physical board upload, runtime, HIL or hardware safety behavior is proven.
-
-## IA-03.15 changes
-- Added docs/IA-03.15-dynamo-bench-safety-requirements-verification-matrix.md.
-- Defines DYN-SR-001..018 covering E-stop, guard, independent overspeed, watchdog/default outputs, run/charge permits, Battery B BMS/charger, contactor feedback, precharge, sensors, mode exclusion, manual reset, protection coordination, telemetry independence, mechanical containment, calibrated energy accounting, work authorization and configuration control.
-- Adds hazard-to-control traceability, evidence classes A-G, staged verification sequence and explicit hold points.
-- No hardware values, trip thresholds, ratings or safety integrity claims invented.
-- This is a requirements/documentation baseline; it does not close the requirements or authorize energized tests.
-
-## Safety / release gates
-- E-stop, guard and independent overspeed protections must be hardwired and independent of application firmware.
-- No board upload, physical HIL, calibration, battery/motor energization, live charging or rotating test without approved procedures and authorization.
-- No component-specific fuse/cable/contactor/precharge ratings without exact datasheets and fault-current/protection calculations.
-- Approval-gated Battery B/vehicle-supervisor refactor remains untouched.
-- IA02 v1 remains active; v2 CRC parser remains host-test-only.
-- No physical validation, calibration, roadworthiness or independent approval claimed.
-
 Release state: BLOCKED_PENDING_PHYSICAL_EVIDENCE_AND_INDEPENDENT_APPROVAL
 
+## IA-03.15 verification
+- Exact-head Actions run 51406447547 completed successfully.
+- Python engineering tests and ESP32 telemetry firmware build passed.
+- Hardware-intake template audit and engineering-plan generation passed.
+- Software CI does not establish physical hardware behavior.
+
+## IA-03.16 changes
+- Strengthened tools/hardware/intake_audit.py with exact identity checks for received/under_review records.
+- Added evidence metadata validation for kind/title/source/revision/retrieval date/SHA-256 syntax and manufacturer attribution for datasheets.
+- Missing fields remain distinct from validation errors; unknown template values are permissible and visible.
+- Approval-like states remain prohibited; the audit cannot grant approval.
+- Added tests for identity, provenance metadata, digest format and prohibited status.
+- Added controlled acquisition procedure and explicit limitations.
+
+## Safety boundaries
+No component ratings, GPIO assignments, fuse/cable/contactor/precharge values or trip thresholds inferred. No battery energization, charging, motor operation, dynamo rotation, board upload or physical HIL. Battery A and Battery B remain independent. Independent review and physical evidence remain mandatory.
+
 ## Next action
-After IA-03.15 exact-head CI passes, proceed to IA-03.16: controlled component-intake schema and validation rules for exact manufacturer part numbers, datasheet revisions, electrical/mechanical limits, safety function allocation and evidence provenance. Keep all energized-work gates closed.
+Verify IA-03.16 exact-head CI. Then proceed to IA-03.17: component interface compatibility and protection-coordination evidence framework without inventing ratings or authorizing energized work.
