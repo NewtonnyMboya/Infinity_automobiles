@@ -34,3 +34,31 @@ jobs:
           fi
       - name: Generate engineering plan
         run: python tools/iae/engineer.py run
+
+  esp32-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch exact SHA-256 Git event ref
+        run: |
+          git init --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git -c protocol.version=2 fetch --no-tags --depth=2 origin "$GITHUB_REF"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Install pinned Arduino CLI
+        run: |
+          curl --fail --location --silent --show-error \
+            https://downloads.arduino.cc/arduino-cli/arduino-cli_1.1.1_Linux_64bit.tar.gz \
+            --output /tmp/arduino-cli.tar.gz
+          tar -xzf /tmp/arduino-cli.tar.gz -C /tmp arduino-cli
+          sudo install /tmp/arduino-cli /usr/local/bin/arduino-cli
+          test "$(arduino-cli version)" = "arduino-cli Version: 1.1.1"
+      - name: Install pinned Espressif Arduino core
+        run: |
+          arduino-cli config init --overwrite
+          arduino-cli core update-index --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core install esp32:esp32@3.0.7 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core list
+      - name: Compile ESP32 telemetry firmware
+        run: |
+          arduino-cli compile --fqbn esp32:esp32:esp32 --warnings all firmware/esp32/telemetry
