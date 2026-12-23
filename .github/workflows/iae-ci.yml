@@ -32,6 +32,8 @@ jobs:
             echo "Committed files contain trailing whitespace"
             exit 1
           fi
+      - name: Audit hardware intake register
+        run: python tools/hardware/intake_audit.py hardware/intake-register.json
       - name: Generate engineering plan
         run: python tools/iae/engineer.py run
 

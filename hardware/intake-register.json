@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "project": "Infinity Automobiles",
+  "scope": "stationary laboratory prototype",
+  "policy": {
+    "unknown_values_must_remain_null": true,
+    "no_inferred_part_numbers": true,
+    "approval_must_be_external": true,
+    "allowed_statuses": [
+      "unknown",
+      "received",
+      "under_review",
+      "blocked"
+    ],
+    "prohibited_statuses": [
+      "approved",
+      "verified",
+      "released"
+    ]
+  },
+  "subsystems": [
+    {
+      "id": "ESP32_TELEMETRY",
+      "purpose": "Telemetry processor; not a safety controller",
+      "status": "unknown",
+      "hardware": {
+        "manufacturer": null,
+        "exact_module": null,
+        "soc_variant": null,
+        "flash_bytes": null,
+        "psram_bytes": null,
+        "carrier_board": null,
+        "carrier_revision": null,
+        "schematic_document": null,
+        "module_datasheet": null,
+        "marking_photo": null
+      },
+      "interfaces": {
+        "gpio_voltage_v": null,
+        "uart_rx_pin": null,
+        "uart_tx_pin": null,
+        "uart_input_tolerance_v": null,
+        "usb_uart_bridge": null,
+        "power_input_spec": null,
+        "boot_strap_review": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "UART_ISOLATION",
+      "purpose": "Mega-to-ESP32 telemetry electrical interface",
+      "status": "unknown",
+      "hardware": {
+        "manufacturer": null,
+        "exact_part": null,
+        "logic_side_voltage_v": null,
+        "field_side_voltage_v": null,
+        "isolation_rating_v": null,
+        "common_mode_range_v": null,
+        "data_rate_bps": null,
+        "propagation_delay_us": null,
+        "datasheet": null
+      },
+      "interfaces": {
+        "mega_tx_level_v": null,
+        "esp32_rx_max_v": null,
+        "grounding_scheme": null,
+        "creepage_clearance_review": null,
+        "esd_surge_rating": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "MEGA_SUPERVISOR",
+      "purpose": "Arduino Mega lab supervisor",
+      "status": "under_review",
+      "hardware": {
+        "manufacturer": null,
+        "exact_board_model": "Arduino Mega 2560 (target baseline; physical unit unverified)",
+        "board_revision": null,
+        "schematic_document": null
+      },
+      "interfaces": {
+        "uart1_pinout": null,
+        "logic_voltage_v": 5
+      },
+      "evidence": []
+    },
+    {
+      "id": "HUB_MOTORS",
+      "purpose": "Four independent nominal 500 W hub motors",
+      "status": "unknown",
+      "hardware": {
+        "manufacturer": null,
+        "exact_model": null,
+        "datasheet": null
+      },
+      "ratings": {
+        "rated_voltage_v": null,
+        "continuous_power_w": null,
+        "peak_power_w": null,
+        "continuous_current_a": null,
+        "peak_current_a": null,
+        "peak_duration_s": null,
+        "continuous_torque_nm": null,
+        "peak_torque_nm": null,
+        "rated_rpm": null,
+        "max_rpm": null,
+        "winding_temperature_limit_c": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "BLDC_CONTROLLERS",
+      "purpose": "One controller per hub motor",
+      "status": "unknown",
+      "hardware": {
+        "manufacturer": null,
+        "exact_model": null,
+        "datasheet": null
+      },
+      "ratings": {
+        "dc_voltage_min_v": null,
+        "dc_voltage_max_v": null,
+        "continuous_dc_current_a": null,
+        "peak_dc_current_a": null,
+        "peak_duration_s": null,
+        "phase_current_continuous_a": null,
+        "phase_current_peak_a": null,
+        "dc_link_capacitance_f": null,
+        "regeneration_disable_method": null,
+        "fault_output_spec": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "BATTERY_A",
+      "purpose": "Propulsion/bench-drive source",
+      "status": "unknown",
+      "hardware": {
+        "cell_manufacturer": null,
+        "cell_model": null,
+        "chemistry": null,
+        "cell_datasheet": null,
+        "bms_manufacturer": null,
+        "bms_model": null,
+        "bms_datasheet": null
+      },
+      "ratings": {
+        "series_cells": null,
+        "parallel_cells": null,
+        "capacity_ah": null,
+        "max_charge_voltage_v": null,
+        "continuous_discharge_a": null,
+        "peak_discharge_a": null,
+        "peak_duration_s": null,
+        "charge_current_max_a": null,
+        "short_circuit_current_a": null,
+        "temperature_charge_min_c": null,
+        "temperature_charge_max_c": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "BATTERY_B",
+      "purpose": "Dynamo output storage/load bank; independent of Battery A",
+      "status": "unknown",
+      "hardware": {
+        "cell_manufacturer": null,
+        "cell_model": null,
+        "chemistry": null,
+        "cell_datasheet": null,
+        "bms_manufacturer": null,
+        "bms_model": null,
+        "bms_datasheet": null
+      },
+      "ratings": {
+        "series_cells": null,
+        "parallel_cells": null,
+        "capacity_ah": null,
+        "max_charge_voltage_v": null,
+        "continuous_charge_a": null,
+        "peak_charge_a": null,
+        "charge_current_max_a": null,
+        "short_circuit_current_a": null,
+        "temperature_charge_min_c": null,
+        "temperature_charge_max_c": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "DYNAMO_BENCH_CONTROLLER",
+      "purpose": "Separate bench controller; independent hardwired safety chain required",
+      "status": "unknown",
+      "hardware": {
+        "manufacturer": null,
+        "exact_mcu_board": null,
+        "board_revision": null,
+        "schematic_document": null,
+        "datasheet": null
+      },
+      "interfaces": {
+        "isolated_inputs": null,
+        "deenergize_to_trip_outputs": null,
+        "watchdog": null,
+        "independent_overspeed_trip": null,
+        "hardwired_estop_relay_interface": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "MEASUREMENT_CHAIN",
+      "purpose": "Calibrated power and energy measurement",
+      "status": "unknown",
+      "hardware": {
+        "voltage_transducer_models": null,
+        "current_transducer_models": null,
+        "power_analyzer_model": null,
+        "torque_transducer_model": null,
+        "rpm_sensor_model": null,
+        "reference_standard": null
+      },
+      "ratings": {
+        "voltage_accuracy_percent": null,
+        "current_accuracy_percent": null,
+        "bandwidth_hz": null,
+        "sampling_rate_hz": null,
+        "timebase_accuracy_ppm": null
+      },
+      "evidence": []
+    }
+  ],
+  "global_evidence_gates": [
+    "physical_identity_photographs",
+    "manufacturer_datasheets_and_revision_pages",
+    "carrier_schematics_and_pin_review",
+    "logic_level_and_isolation_review",
+    "battery_bms_charger_coordination",
+    "prospective_fault_current_and_protection_coordination",
+    "calibration_certificates_and_uncertainty_budget",
+    "independent_safety_review"
+  ]
+}
