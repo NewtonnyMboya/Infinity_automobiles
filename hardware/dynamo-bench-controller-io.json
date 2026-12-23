@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "subsystem": "DYNAMO_BENCH_INDEPENDENT_CONTROLLER",
+  "status": "architecture_only_not_approved_for_energized_hardware",
+  "safety_boundary": {
+    "controller_is_not_safety_rated": true,
+    "hardwired_safety_relay_required": true,
+    "independent_overspeed_trip_required": true,
+    "deenergize_to_trip": true,
+    "default_outputs": false,
+    "automatic_restart": false,
+    "telemetry_not_safety_path": true
+  },
+  "inputs": [
+    {
+      "id": "ESTOP_A",
+      "type": "dual_channel_safety_relay_feedback",
+      "healthy": "both channels healthy",
+      "loss": "hardware torque removal; latch"
+    },
+    {
+      "id": "ESTOP_B",
+      "type": "dual_channel_safety_relay_feedback",
+      "healthy": "both channels healthy",
+      "loss": "hardware torque removal; latch"
+    },
+    {
+      "id": "GUARD",
+      "type": "positive_opening_guard_feedback",
+      "healthy": "guard closed",
+      "loss": "hardware torque removal; latch"
+    },
+    {
+      "id": "BMS_B_CHARGE_PERMIT",
+      "type": "isolated_digital",
+      "healthy": "explicit charge permission",
+      "loss": "charger inhibit; latch"
+    },
+    {
+      "id": "BMS_B_DISCHARGE_PERMIT",
+      "type": "isolated_digital",
+      "healthy": "explicit discharge permission",
+      "loss": "source path inhibit; latch"
+    },
+    {
+      "id": "DRIVE_FAULT",
+      "type": "isolated_digital",
+      "healthy": "no fault",
+      "loss": "drive inhibit; latch"
+    },
+    {
+      "id": "CHARGER_FAULT",
+      "type": "isolated_digital",
+      "healthy": "no fault",
+      "loss": "charger inhibit; latch"
+    },
+    {
+      "id": "CONTACTOR_AUX",
+      "type": "isolated_feedback",
+      "healthy": "matches commanded contactor state",
+      "loss": "open request; latch"
+    },
+    {
+      "id": "DC_LINK_VOLTAGE",
+      "type": "isolated_analog_or_transducer",
+      "healthy": "within component-specific validated window",
+      "loss": "inhibit; latch"
+    },
+    {
+      "id": "BATTERY_B_VOLTAGE",
+      "type": "isolated_transducer",
+      "healthy": "within cell/BMS limits",
+      "loss": "charger inhibit; latch"
+    },
+    {
+      "id": "BATTERY_B_CURRENT",
+      "type": "isolated_transducer",
+      "healthy": "within cell/BMS limits",
+      "loss": "charger inhibit; latch"
+    },
+    {
+      "id": "BATTERY_B_TEMPERATURE",
+      "type": "isolated_sensor_with_open_wire_detection",
+      "healthy": "within cell limits",
+      "loss": "charger inhibit; latch"
+    },
+    {
+      "id": "SHAFT_SPEED",
+      "type": "independent_sensor_plus_hardware_trip",
+      "healthy": "below validated limit",
+      "loss": "hardware overspeed trip; latch"
+    },
+    {
+      "id": "SHAFT_TORQUE",
+      "type": "calibrated_transducer",
+      "healthy": "within transducer and test envelope",
+      "loss": "drive inhibit; latch"
+    },
+    {
+      "id": "SENSOR_HEALTH",
+      "type": "freshness_and_range_supervision",
+      "healthy": "all critical measurements fresh and plausible",
+      "loss": "inhibit; latch"
+    },
+    {
+      "id": "WATCHDOG_HEALTH",
+      "type": "external_watchdog_feedback",
+      "healthy": "controller heartbeat valid",
+      "loss": "hardware outputs deenergized"
+    }
+  ],
+  "outputs": [
+    {
+      "id": "DRIVE_ENABLE",
+      "safe": false,
+      "hardware_default": "off",
+      "description": "isolated drive controller run-permit"
+    },
+    {
+      "id": "CHARGER_ENABLE",
+      "safe": false,
+      "hardware_default": "off",
+      "description": "isolated charger enable"
+    },
+    {
+      "id": "MAIN_CONTACTOR_REQUEST",
+      "safe": false,
+      "hardware_default": "open",
+      "description": "contactor coil interface; not safety-rated by MCU"
+    },
+    {
+      "id": "PRECHARGE_REQUEST",
+      "safe": false,
+      "hardware_default": "off",
+      "description": "precharge relay interface"
+    },
+    {
+      "id": "DUMP_LOAD_REQUEST",
+      "safe": false,
+      "hardware_default": "off",
+      "description": "only after separately engineered thermal/electrical design"
+    },
+    {
+      "id": "FAULT_LAMP",
+      "safe": null,
+      "hardware_default": "non-safety indication",
+      "description": "diagnostic only"
+    }
+  ],
+  "states": [
+    "SAFE_OFF",
+    "SELF_TEST",
+    "PRECHARGE",
+    "CONTACTOR_VERIFY",
+    "READY",
+    "RUN_TEST",
+    "CHARGE",
+    "STOP_VERIFY",
+    "FAULT_LATCHED"
+  ],
+  "fault_matrix": [
+    {
+      "fault": "E-stop channel opens or channels disagree",
+      "detect": "hardwired safety relay",
+      "response": "remove torque and isolate power path; latch diagnostic"
+    },
+    {
+      "fault": "guard opens",
+      "detect": "positive-opening guard circuit",
+      "response": "hardwired torque removal; latch"
+    },
+    {
+      "fault": "BMS charge permit lost",
+      "detect": "isolated BMS signal plus BMS internal protection",
+      "response": "charger enable off; stop charge; latch"
+    },
+    {
+      "fault": "BMS discharge permit lost",
+      "detect": "isolated BMS signal",
+      "response": "inhibit bench source/drive path; latch"
+    },
+    {
+      "fault": "shaft overspeed",
+      "detect": "independent hardware speed trip",
+      "response": "hardware drive inhibit independent of MCU; latch"
+    },
+    {
+      "fault": "shaft speed sensor open/short/stale",
+      "detect": "line supervision and freshness",
+      "response": "inhibit run; latch"
+    },
+    {
+      "fault": "battery temperature/voltage/current invalid or out of limits",
+      "detect": "independent BMS plus conditioned sensors",
+      "response": "charger off; source inhibit as applicable; latch"
+    },
+    {
+      "fault": "contactor welded or feedback mismatch",
+      "detect": "auxiliary feedback and bus-voltage observation",
+      "response": "request upstream safety isolation; latch; no retry"
+    },
+    {
+      "fault": "controller reset/brownout/watchdog timeout",
+      "detect": "external watchdog and hardware output defaults",
+      "response": "all commands deenergized; no automatic restart"
+    },
+    {
+      "fault": "charger or drive fault",
+      "detect": "isolated fault output",
+      "response": "corresponding enable off; latch"
+    },
+    {
+      "fault": "DC link over/undervoltage",
+      "detect": "validated transducer and independent component protections",
+      "response": "inhibit contactor/charger/drive; latch"
+    },
+    {
+      "fault": "sensor range/freshness failure",
+      "detect": "supervisor plausibility checks",
+      "response": "inhibit run and charge; latch"
+    }
+  ],
+  "test_plan": [
+    {
+      "id": "HIL-001",
+      "test": "Power-up/reset output default",
+      "setup": "controller only, current-limited isolated logic supply, power stages disconnected",
+      "expected": "all enable requests remain OFF"
+    },
+    {
+      "id": "HIL-002",
+      "test": "E-stop channel A open",
+      "setup": "simulated isolated input",
+      "expected": "hardwired safety relay removes torque path; fault recorded"
+    },
+    {
+      "id": "HIL-003",
+      "test": "E-stop channel B open and channel discrepancy",
+      "setup": "simulated isolated inputs",
+      "expected": "same safe response; no bypass"
+    },
+    {
+      "id": "HIL-004",
+      "test": "Guard opens in every state",
+      "setup": "state-machine simulation",
+      "expected": "hardware safety chain trips; no automatic restart"
+    },
+    {
+      "id": "HIL-005",
+      "test": "BMS charge permit withdrawn",
+      "setup": "simulated isolated BMS output",
+      "expected": "charger enable drops; charge sequence aborts"
+    },
+    {
+      "id": "HIL-006",
+      "test": "BMS discharge permit withdrawn",
+      "setup": "simulated isolated BMS output",
+      "expected": "bench source path inhibited"
+    },
+    {
+      "id": "HIL-007",
+      "test": "Overspeed trip",
+      "setup": "signal generator to independent trip module; no rotating machine",
+      "expected": "hardware trip works without MCU cooperation"
+    },
+    {
+      "id": "HIL-008",
+      "test": "Speed sensor open/short/stale",
+      "setup": "sensor simulator",
+      "expected": "run inhibited and latched"
+    },
+    {
+      "id": "HIL-009",
+      "test": "Contactor welded feedback",
+      "setup": "feedback simulator; contactor disconnected",
+      "expected": "mismatch latched; no retry"
+    },
+    {
+      "id": "HIL-010",
+      "test": "Watchdog timeout/brownout",
+      "setup": "logic-only supply interruption",
+      "expected": "outputs deenergize through hardware defaults"
+    },
+    {
+      "id": "HIL-011",
+      "test": "Battery sensor invalid/out-of-range",
+      "setup": "calibrated signal simulator",
+      "expected": "charge/run inhibited"
+    },
+    {
+      "id": "HIL-012",
+      "test": "Charger and drive fault inputs",
+      "setup": "isolated fault simulation",
+      "expected": "respective enable removed and fault latched"
+    },
+    {
+      "id": "HIL-013",
+      "test": "No automatic restart",
+      "setup": "clear simulated faults without operator reset",
+      "expected": "remain FAULT_LATCHED"
+    },
+    {
+      "id": "HIL-014",
+      "test": "Telemetry loss",
+      "setup": "disconnect telemetry only",
+      "expected": "no safety dependency; local hardwired protections remain effective"
+    }
+  ],
+  "unresolved": [
+    "Exact controller MCU/board and revision",
+    "Exact isolated input/output modules and their safety integrity suitability",
+    "Safety relay and dual-channel E-stop architecture",
+    "Guard switch and mechanical guarding design",
+    "Independent overspeed sensor and trip device",
+    "Contactor, precharge, fuse, disconnect and DC-link component datasheets",
+    "Battery B cell, BMS and charger datasheets",
+    "Sensor models, calibration certificates and uncertainty budget",
+    "Electrical schematic, wiring schedule, connector and enclosure design",
+    "Independent functional-safety review and signed test evidence"
+  ]
+}
