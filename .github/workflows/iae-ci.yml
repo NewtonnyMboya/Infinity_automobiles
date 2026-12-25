@@ -34,6 +34,8 @@ jobs:
           fi
       - name: Audit hardware intake register
         run: python tools/hardware/intake_audit.py hardware/intake-register.json
+      - name: Audit interface compatibility and protection evidence
+        run: python tools/hardware/compatibility_audit.py hardware/intake-register.json hardware/interface-compatibility.json
       - name: Generate engineering plan
         run: python tools/iae/engineer.py run
 
