@@ -1,29 +1,26 @@
 # IAE Engineering Checkpoint
 
-Updated: 2026-12-24
+Updated: 2026-12-26
 Repository: NewtonnyMboya/Infinity_automobiles
 Branch: main
-Previous verified head: 19411315f286f59fc12b2ef777daba6b2c307629938e9fed56c5596154c0dd2e
-Latest milestone: IA-03.16 — controlled component intake and evidence validation.
+Previous verified head: a736e5ea452e7f39f9d34499190a1dd1af6da41724cf32872cc17780892440c0
+Latest milestone: IA-03.17 — interface compatibility and protection-coordination evidence framework.
 Requirements: 45
 Release state: BLOCKED_PENDING_PHYSICAL_EVIDENCE_AND_INDEPENDENT_APPROVAL
 
-## IA-03.15 verification
-- Exact-head Actions run 51406447547 completed successfully.
-- Python engineering tests and ESP32 telemetry firmware build passed.
-- Hardware-intake template audit and engineering-plan generation passed.
-- Software CI does not establish physical hardware behavior.
+## IA-03.16 verification
+- Exact-head Actions run 51440492607 completed successfully.
+- Python engineering tests, ESP32 telemetry build, intake register audit and engineering plan generation passed.
+- This is software CI evidence only.
 
-## IA-03.16 changes
-- Strengthened tools/hardware/intake_audit.py with exact identity checks for received/under_review records.
-- Added evidence metadata validation for kind/title/source/revision/retrieval date/SHA-256 syntax and manufacturer attribution for datasheets.
-- Missing fields remain distinct from validation errors; unknown template values are permissible and visible.
-- Approval-like states remain prohibited; the audit cannot grant approval.
-- Added tests for identity, provenance metadata, digest format and prohibited status.
-- Added controlled acquisition procedure and explicit limitations.
+## IA-03.17 changes
+- Added hardware/interface-compatibility.json with explicit unknown values for key cross-subsystem interfaces and Battery A/B protection devices.
+- Added tools/hardware/compatibility_audit.py to validate endpoints, assessment states, evidence hash references, numeric sanity and selected voltage/current/fault-interrupt inequalities.
+- Added tests for unknown data, invalid endpoints, unsupported compatibility assertions, interrupt-rating shortfalls, evidence references and negative values.
+- Added engineering procedure and limitations documentation.
 
 ## Safety boundaries
-No component ratings, GPIO assignments, fuse/cable/contactor/precharge values or trip thresholds inferred. No battery energization, charging, motor operation, dynamo rotation, board upload or physical HIL. Battery A and Battery B remain independent. Independent review and physical evidence remain mandatory.
+No ratings or component identities inferred. The numeric checks are consistency gates, not complete protection coordination or component selection. Prospective fault-current calculations, time-current coordination, conductor withstand, thermal derating, contactor/precharge design and independent approval remain outstanding. Battery A/B remain electrically independent. No energized or rotating test is authorized.
 
 ## Next action
-Verify IA-03.16 exact-head CI. Then proceed to IA-03.17: component interface compatibility and protection-coordination evidence framework without inventing ratings or authorizing energized work.
+Verify IA-03.17 exact-head CI. Then proceed to IA-03.18: measurement-chain uncertainty and calibration evidence framework, without inventing sensor specifications or calibration status.
