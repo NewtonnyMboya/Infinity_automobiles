@@ -7,14 +7,115 @@
     "no_energized_testing_authorized": true
   },
   "interfaces": [
-    {"id":"MEGA_TO_ESP32_UART","from":"MEGA_SUPERVISOR","to":"ESP32_TELEMETRY","interface_type":"UART logic-level interface","assessment":"unknown","observations":{"source_logic_high_v":null,"receiver_abs_max_v":null,"level_translation_output_v":null,"baud_rate_bps":null,"isolation_required":null},"evidence_sha256":[]},
-    {"id":"BATTERY_A_TO_DRIVE","from":"BATTERY_A","to":"BLDC_CONTROLLERS","interface_type":"DC supply and protection coordination","assessment":"unknown","observations":{"battery_voltage_max_v":null,"controller_voltage_max_v":null,"battery_discharge_limit_a":null,"controller_dc_current_limit_a":null,"prospective_fault_current_a":null,"protective_device_interrupt_rating_a":null},"evidence_sha256":[]},
-    {"id":"BATTERY_B_TO_CHARGER","from":"BATTERY_B","to":"BATTERY_B_CHARGER","interface_type":"DC charge path and BMS coordination","assessment":"unknown","observations":{"battery_charge_voltage_max_v":null,"charger_output_voltage_max_v":null,"battery_charge_current_limit_a":null,"charger_output_current_max_a":null,"bms_charge_permit_behavior":null},"evidence_sha256":[]},
-    {"id":"DYNAMO_TO_BATTERY_B_CHARGER","from":"DYNAMO_BENCH","to":"BATTERY_B_CHARGER","interface_type":"Generator output conditioning and charge control","assessment":"unknown","observations":{"dynamo_voltage_range_v":null,"charger_input_voltage_range_v":null,"dynamo_current_limit_a":null,"charger_input_current_limit_a":null,"overvoltage_response":null},"evidence_sha256":[]},
-    {"id":"MOTOR_TO_CONTROLLER","from":"HUB_MOTORS","to":"BLDC_CONTROLLERS","interface_type":"Motor phase and feedback interface","assessment":"unknown","observations":{"motor_voltage_range_v":null,"controller_motor_voltage_range_v":null,"motor_phase_current_limit_a":null,"controller_phase_current_limit_a":null,"hall_or_encoder_interface":null,"maximum_motor_speed_rpm":null,"controller_speed_limit_rpm":null},"evidence_sha256":[]}
+    {
+      "id": "MEGA_TO_ESP32_UART",
+      "from": "MEGA_SUPERVISOR",
+      "to": "ESP32_TELEMETRY",
+      "interface_type": "UART logic-level interface",
+      "assessment": "unknown",
+      "observations": {
+        "source_logic_high_v": null,
+        "receiver_abs_max_v": null,
+        "level_translation_output_v": null,
+        "baud_rate_bps": null,
+        "isolation_required": null
+      },
+      "evidence_sha256": []
+    },
+    {
+      "id": "BATTERY_A_TO_DRIVE",
+      "from": "BATTERY_A",
+      "to": "BLDC_CONTROLLERS",
+      "interface_type": "DC supply and protection coordination",
+      "assessment": "unknown",
+      "observations": {
+        "battery_voltage_max_v": null,
+        "controller_voltage_max_v": null,
+        "battery_discharge_limit_a": null,
+        "controller_dc_current_limit_a": null,
+        "prospective_fault_current_a": null,
+        "protective_device_interrupt_rating_a": null
+      },
+      "evidence_sha256": []
+    },
+    {
+      "id": "BATTERY_B_TO_CHARGER",
+      "from": "BATTERY_B",
+      "to": "BATTERY_B_CHARGER",
+      "interface_type": "DC charge path and BMS coordination",
+      "assessment": "unknown",
+      "observations": {
+        "battery_charge_voltage_max_v": null,
+        "charger_output_voltage_max_v": null,
+        "battery_charge_current_limit_a": null,
+        "charger_output_current_max_a": null,
+        "bms_charge_permit_behavior": null
+      },
+      "evidence_sha256": []
+    },
+    {
+      "id": "DYNAMO_TO_BATTERY_B_CHARGER",
+      "from": "DYNAMO_GENERATOR",
+      "to": "BATTERY_B_CHARGER",
+      "interface_type": "Generator output conditioning and charge control",
+      "assessment": "unknown",
+      "observations": {
+        "dynamo_voltage_range_v": null,
+        "charger_input_voltage_range_v": null,
+        "dynamo_current_limit_a": null,
+        "charger_input_current_limit_a": null,
+        "overvoltage_response": null
+      },
+      "evidence_sha256": []
+    },
+    {
+      "id": "MOTOR_TO_CONTROLLER",
+      "from": "HUB_MOTORS",
+      "to": "BLDC_CONTROLLERS",
+      "interface_type": "Motor phase and feedback interface",
+      "assessment": "unknown",
+      "observations": {
+        "motor_voltage_range_v": null,
+        "controller_motor_voltage_range_v": null,
+        "motor_phase_current_limit_a": null,
+        "controller_phase_current_limit_a": null,
+        "hall_or_encoder_interface": null,
+        "maximum_motor_speed_rpm": null,
+        "controller_speed_limit_rpm": null
+      },
+      "evidence_sha256": []
+    }
   ],
   "protection_devices": [
-    {"id":"BATTERY_A_MAIN_PROTECTION","source":"BATTERY_A","device_identity":null,"assessment":"unknown","observations":{"system_max_voltage_v":null,"device_dc_voltage_rating_v":null,"prospective_fault_current_a":null,"device_dc_interrupt_rating_a":null,"continuous_load_current_a":null,"device_continuous_current_rating_a":null},"evidence_sha256":[]},
-    {"id":"BATTERY_B_MAIN_PROTECTION","source":"BATTERY_B","device_identity":null,"assessment":"unknown","observations":{"system_max_voltage_v":null,"device_dc_voltage_rating_v":null,"prospective_fault_current_a":null,"device_dc_interrupt_rating_a":null,"continuous_load_current_a":null,"device_continuous_current_rating_a":null},"evidence_sha256":[]}
+    {
+      "id": "BATTERY_A_MAIN_PROTECTION",
+      "source": "BATTERY_A",
+      "device_identity": null,
+      "assessment": "unknown",
+      "observations": {
+        "system_max_voltage_v": null,
+        "device_dc_voltage_rating_v": null,
+        "prospective_fault_current_a": null,
+        "device_dc_interrupt_rating_a": null,
+        "continuous_load_current_a": null,
+        "device_continuous_current_rating_a": null
+      },
+      "evidence_sha256": []
+    },
+    {
+      "id": "BATTERY_B_MAIN_PROTECTION",
+      "source": "BATTERY_B",
+      "device_identity": null,
+      "assessment": "unknown",
+      "observations": {
+        "system_max_voltage_v": null,
+        "device_dc_voltage_rating_v": null,
+        "prospective_fault_current_a": null,
+        "device_dc_interrupt_rating_a": null,
+        "continuous_load_current_a": null,
+        "device_continuous_current_rating_a": null
+      },
+      "evidence_sha256": []
+    }
   ]
 }

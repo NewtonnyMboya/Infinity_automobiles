@@ -228,6 +228,44 @@
         "timebase_accuracy_ppm": null
       },
       "evidence": []
+    },
+    {
+      "id": "BATTERY_B_CHARGER",
+      "purpose": "Dedicated Battery B charger; exact unit and compatibility limits unverified",
+      "status": "unknown",
+      "hardware": {
+        "manufacturer": null,
+        "exact_model": null,
+        "datasheet": null
+      },
+      "interfaces": {
+        "input_or_output_spec": null
+      },
+      "ratings": {
+        "voltage_range_v": null,
+        "current_limit_a": null,
+        "power_limit_w": null
+      },
+      "evidence": []
+    },
+    {
+      "id": "DYNAMO_GENERATOR",
+      "purpose": "Dynamo generator assembly feeding the Battery B charge-conditioning path; exact unit unverified",
+      "status": "unknown",
+      "hardware": {
+        "manufacturer": null,
+        "exact_model": null,
+        "datasheet": null
+      },
+      "interfaces": {
+        "input_or_output_spec": null
+      },
+      "ratings": {
+        "voltage_range_v": null,
+        "current_limit_a": null,
+        "power_limit_w": null
+      },
+      "evidence": []
     }
   ],
   "global_evidence_gates": [
